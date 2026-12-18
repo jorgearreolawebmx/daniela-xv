@@ -84,11 +84,6 @@ window.DANIELA = {
     facebook: 'https://www.facebook.com/quieromisquince/about'
   },
 
-  // Cotizar la invitación digital (Invita Xalapa)
-  invitaXalapa: {
-    whatsapp: '529613805924',
-    web: 'https://invitaxalapa.jorge-arreola-fotografia.com/?categoria=xv-anos#invitaciones'
-  },
 
   musica: 'assets/audio/cancion.mp3'   // Lana Del Rey · Young and Beautiful (vacío = sin música)
 };

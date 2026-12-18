@@ -71,7 +71,6 @@
   function html() {
     var V = C.ventanas || [];
     var FO = C.fotografo || {};
-    var IX = C.invitaXalapa || {};
 
     var programa = (C.programa || []).map(function (e, i) {
       return '<li class="dx-paso ' + (i % 2 ? 'dx-der' : 'dx-izq') + '">' +
@@ -263,18 +262,17 @@
         '<div class="dx-panel" id="dx-cotizar-panel"><div class="dx-panel-in">' +
         '<img class="dx-fotografo-logo" src="assets/web/logo-fotografo.png" alt="Alberto Hernández, fotógrafo" loading="lazy" decoding="async">' +
         '<div class="dx-cotiza">' +
-          '<h3>Cotizar fotos</h3>' +
+          '<h3>¿Qué quieres cotizar?</h3>' +
+          '<div class="dx-opciones" role="group" aria-label="Qué quieres cotizar">' +
+            '<button type="button" class="dx-opcion is-on" data-op="fotos" aria-pressed="true"><i aria-hidden="true"></i>Sesión de fotos</button>' +
+            '<button type="button" class="dx-opcion is-on" data-op="invitacion" aria-pressed="true"><i aria-hidden="true"></i>Invitación digital</button>' +
+          '</div>' +
+          '<p class="dx-opciones-nota" id="dx-op-nota">Se cotizan ambas</p>' +
+          boton('WhatsApp', 'id="dx-cotizar-wa" href="https://wa.me/' + esc(FO.whatsapp) + '" target="_blank" rel="noopener"') +
           '<p class="dx-telefono"><a href="tel:+' + esc(FO.whatsapp) + '">' + esc(FO.telefono) + '</a></p>' +
-          boton('WhatsApp', 'href="https://wa.me/' + esc(FO.whatsapp) + '?text=' + encodeURIComponent('Hola, vi las fotos de la invitación de Daniela y quiero cotizar fotos.') + '" target="_blank" rel="noopener"') +
           boton('Sitio web', 'href="' + esc(FO.web) + '" target="_blank" rel="noopener"') +
           boton('Instagram', 'href="' + esc(FO.instagram) + '" target="_blank" rel="noopener"') +
           boton('Facebook', 'href="' + esc(FO.facebook) + '" target="_blank" rel="noopener"') +
-        '</div>' +
-        '<div class="dx-cotiza">' +
-          '<h3>Cotizar invitación</h3>' +
-          '<p class="dx-para">Invitaciones digitales como esta, por Invita Xalapa.</p>' +
-          boton('WhatsApp', 'href="https://wa.me/' + esc(IX.whatsapp) + '?text=' + encodeURIComponent('Hola, vi la invitación de Daniela y quiero cotizar una invitación digital.') + '" target="_blank" rel="noopener"') +
-          boton('Invitaciones', 'href="' + esc(IX.web) + '" target="_blank" rel="noopener"') +
         '</div>' +
         '</div></div>' +
       '</div>' +
@@ -805,6 +803,24 @@
     iniciarAlbum();
     iniciarMusica();
     iniciarAparicion(dx);
+    /* cotizar: se elige fotos, invitación o ambas y el mensaje de WhatsApp cambia según lo elegido */
+    var ops = [].slice.call(doc.querySelectorAll('.dx-opcion')), wa = doc.getElementById('dx-cotizar-wa');
+    function mensajeCotizar() {
+      var f = ops[0].classList.contains('is-on'), i = ops[1].classList.contains('is-on');
+      var txt = f && i ? 'una sesión de fotos con invitación digital' : (f ? 'una sesión de fotos' : 'una invitación digital');
+      var nota = doc.getElementById('dx-op-nota');
+      if (nota) nota.textContent = f && i ? 'Se cotizan ambas' : (f ? 'Solo sesión de fotos' : 'Solo invitación digital');
+      if (wa) wa.href = 'https://wa.me/' + ((C.fotografo || {}).whatsapp || '') + '?text=' + encodeURIComponent('Hola, vi la invitación de Daniela y me interesa cotizar ' + txt + '.');
+    }
+    ops.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var activas = ops.filter(function (o) { return o.classList.contains('is-on'); });
+        if (b.classList.contains('is-on') && activas.length === 1) return;     /* siempre queda una elegida */
+        b.classList.toggle('is-on'); b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false');
+        mensajeCotizar();
+      });
+    });
+    if (ops.length) mensajeCotizar();
     var des = doc.getElementById('dx-desplegar');
     if (des) des.addEventListener('click', function () {
       var abierto = des.getAttribute('aria-expanded') === 'true';
