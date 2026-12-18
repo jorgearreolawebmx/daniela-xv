@@ -61,7 +61,7 @@ window.DANIELA = {
   retratos: ['aha3332', 'dsc01358', 'aha3348', 'dsc01393', 'aha3402', 'dsc01401', 'dsc01431', 'dsc01391', 'dsc01447'],
 
   // Fotos fijas entre secciones (se quedan quietas mientras la invitación se desplaza).
-  ventanas: ['assets/web/foto-pronto.webp?v=2', 'assets/web/foto-regalos.webp', 'assets/web/foto-cierre.webp'],
+  ventanas: ['assets/web/foto-pronto.webp?v=2', 'assets/web/foto-regalos.webp', 'assets/web/foto-cierre.webp', 'assets/web/foto-v3.webp', 'assets/web/foto-v4.webp', 'assets/web/foto-v5.webp'],
 
   // Álbum compartido (Apps Script / carpeta de Drive). Vacío = el botón avisa que abrirá el día de la fiesta.
   albumUrl: '',

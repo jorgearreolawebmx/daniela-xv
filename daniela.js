@@ -119,6 +119,8 @@
       '</div>' +
     '</section>' +
 
+    ventana(V[3]) +
+
     /* 2. Familia (como Nicole) */
     '<section class="dx-sec dx-familia" id="dx-familia">' +
       '<div class="dx-tarjeta dx-rev">' +
@@ -163,6 +165,8 @@
       (C.vestimentaNota ? '<div class="dx-placa dx-rev"><p class="dx-placa-txt">' + esc(C.vestimentaNota) + '</p></div>' : '') +
     '</section>' +
 
+    ventana(V[4]) +
+
     /* 6. Mi galería: las fotos cambian solas dentro del marco de flores */
     '<section class="dx-sec dx-galeria" id="dx-galeria">' +
       '<div class="dx-placa dx-placa-titulo dx-rev"><h2 class="dx-h2">Mi galería</h2></div>' +
@@ -191,6 +195,8 @@
         (C.lluviaSobres ? '<p class="dx-texto dx-nota-sobres">' + esc(C.lluviaSobres) + '</p>' : '') +
       '</div>' +
     '</section>' +
+
+    ventana(V[5]) +
 
     /* 8. Confirmación (estilo Abril y Ricardo) */
     '<section class="dx-sec dx-rsvp" id="confirmacion">' +
