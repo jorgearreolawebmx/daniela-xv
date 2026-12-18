@@ -267,7 +267,7 @@
             '<button type="button" class="dx-opcion is-on" data-op="fotos" aria-pressed="true"><i aria-hidden="true"></i><span>Sesión de fotos</span></button>' +
             '<button type="button" class="dx-opcion is-on" data-op="invitacion" aria-pressed="true"><i aria-hidden="true"></i><span>Invitación digital</span></button>' +
           '</div>' +
-                    boton('WhatsApp', 'id="dx-cotizar-wa" href="https://wa.me/' + esc(FO.whatsapp) + '" target="_blank" rel="noopener"') +
+                    boton('Enviar por WhatsApp', 'id="dx-cotizar-wa" href="https://wa.me/' + esc(FO.whatsapp) + '" target="_blank" rel="noopener"') +
           '<p class="dx-telefono"><a href="tel:+' + esc(FO.whatsapp) + '">' + esc(FO.telefono) + '</a></p>' +
           boton('Sitio web', 'href="' + esc(FO.web) + '" target="_blank" rel="noopener"') +
           boton('Instagram', 'href="' + esc(FO.instagram) + '" target="_blank" rel="noopener"') +
