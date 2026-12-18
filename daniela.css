@@ -1,0 +1,499 @@
+/* =====================================================================
+   DANIELA · MIS XV AÑOS — estilos de las secciones (sobre Weddit Studio)
+   Estructura como Nicole y Abril y Ricardo: el video de fondo (Daniela
+   entre los árboles) se ve detrás de todo y encima flotan tarjetas claras
+   y translúcidas. Entre secciones hay fotos fijas (efecto de Romina).
+   ===================================================================== */
+:root {
+  --iv-outer-intro: #e7c3cd;        /* márgenes durante el sobre, en el rosa del sobre */
+  --iv-outer-invitation: #f1dae1;   /* márgenes exteriores en escritorio, en el tono rosa de la invitación */
+  --dx-tinta: #9e3d54;              /* títulos */
+  --dx-texto: #6a3e47;              /* texto corrido */
+  --dx-rosa: #a1455a;               /* rótulos pequeños */
+  --dx-oro: #c49a5e;
+  --dx-rubor: #f9e4ea;
+  --dx-tarjeta: rgba(253, 241, 245, .76);
+  --dx-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --dx-sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* El lienzo de Weddit queda solo como portada; las secciones van debajo, en flujo normal. */
+#iv-content { height: auto !important; }
+#dx {
+  position: relative;
+  /* alto de la portada de Weddit: 1775 px de diseño sobre 1080 de ancho (los % de margen se miden sobre el ancho) */
+  margin-top: calc(100% * 1775 / 1080 - 2px);   /* 2 px encimados: sin raya entre portada y secciones */
+  padding-bottom: 40px;
+  color: var(--dx-texto);
+  font-family: var(--dx-sans);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  /* la portada termina en rubor claro: aquí ese rubor se desvanece y deja ver el video de fondo */
+  background: linear-gradient(180deg,
+    rgba(249,228,234,1) 0, rgba(249,228,234,.97) 24px, rgba(249,228,234,.88) 56px, rgba(249,228,234,.72) 90px,
+    rgba(249,228,234,.52) 124px, rgba(249,228,234,.32) 158px, rgba(249,228,234,.15) 192px, rgba(249,228,234,.05) 222px,
+    rgba(249,228,234,0) 250px);
+}
+#dx *, .dx-grande * { box-sizing: border-box; }
+#dx img { max-width: 100%; }
+#dx p, #dx h2, #dx h3, #dx ul, #dx ol { margin: 0; }
+
+/* ---------- secciones y tarjetas ---------- */
+.dx-sec { position: relative; padding: 54px 16px; }
+.dx-sec:first-child { padding-top: 46px; }
+.dx-tarjeta {
+  position: relative;
+  max-width: 398px;
+  margin: 0 auto;
+  padding: 34px 22px 34px;
+  border-radius: 16px;
+  background: var(--dx-tarjeta);
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+  backdrop-filter: blur(12px) saturate(1.05);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 14px 34px rgba(118,40,58, .18);
+}
+/* filete dorado interior, como papelería fina */
+.dx-tarjeta::before {
+  content: ""; position: absolute; inset: 7px; border-radius: 11px; pointer-events: none;
+  border: 1px solid rgba(196, 154, 94, .42);
+}
+.dx-tarjeta + .dx-tarjeta { margin-top: 22px; }
+
+/* ---------- tipografía ---------- */
+.dx-rotulo {
+  margin-bottom: 10px !important;
+  font: 600 10.5px/1.5 var(--dx-sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--dx-rosa);
+}
+.dx-h2 {
+  font: 600 36px/1.08 var(--dx-serif);
+  color: var(--dx-tinta);
+  letter-spacing: -.005em;
+}
+.dx-h2 + * { margin-top: 14px !important; }
+.dx-texto { max-width: 320px; margin-left: auto !important; margin-right: auto !important; font: 400 14px/1.65 var(--dx-sans); color: var(--dx-texto); }
+.dx-fecha {
+  margin-top: 20px !important;
+  font: 600 11px/1.5 var(--dx-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--dx-tinta);
+}
+.dx-fecha-top { margin-top: 10px !important; }
+.dx-intro { margin-bottom: 4px !important; }
+
+/* ---------- ornamentos ---------- */
+.dx-orn { display: block; margin: 0 auto; height: auto; pointer-events: none; }
+.dx-orn-corona { width: 128px; margin-bottom: 18px; }
+.dx-orn-sep { width: 140px; margin: 28px auto 24px; }
+
+/* ---------- 1. bienvenida: carta dentro del sobre (como Abril y Ricardo) ---------- */
+.dx-bienvenida { padding-top: 22px; }
+.dx-sobre { position: relative; width: min(100%, 340px); margin: 0 auto; }
+.dx-sobre-arte { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 24px rgba(116, 40, 56, .28)); }
+.dx-carta {
+  position: absolute; top: 6.5%; left: 15%; width: 70%; height: 46%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 2px; text-align: center;
+}
+.dx-carta-titulo { margin-bottom: 8px !important; font: 600 clamp(26px, 7.6vw, 31px)/1.05 var(--dx-serif); color: var(--dx-tinta); }
+.dx-carta p { font: 400 clamp(12.5px, 3.6vw, 14px)/1.5 var(--dx-sans); color: var(--dx-texto); }
+.dx-carta .dx-firma { margin-top: 10px !important; font: italic 600 clamp(17px, 5vw, 20px)/1.2 var(--dx-serif); color: var(--dx-tinta); }
+
+/* ---------- 2. retrato en el marco de flores ---------- */
+.dx-retrato { padding-top: 30px; }
+.dx-placa {
+  width: max-content; max-width: 100%; margin: 18px auto 0; padding: 12px 22px;
+  border-radius: 999px; background: var(--dx-tarjeta);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  box-shadow: 0 8px 20px rgba(118,40,58, .14);
+}
+.dx-placa .dx-fecha { margin-top: 0 !important; }
+.dx-placa .dx-para { margin-top: 0 !important; }
+.dx-placa .dx-invitado-nombre + .dx-fecha { margin-top: 8px !important; }
+.dx-marco-foto { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 900 / 1345; }
+.dx-galeria { padding-left: 6px !important; padding-right: 6px !important; }
+.dx-marco-ventana {
+  /* la máscara sale del hueco exacto del marco: la foto nunca se asoma ni deja huecos */
+  position: absolute; inset: 0; overflow: hidden; background: #f2d9e0;
+  -webkit-mask: url("assets/web/recursos/marco-mascara.webp?v=6") center / 100% 100% no-repeat;
+          mask: url("assets/web/recursos/marco-mascara.webp?v=6") center / 100% 100% no-repeat;
+}
+.dx-marco-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.dx-marco-slide.is-activa { opacity: 1; animation: dx-acercar 6s ease-out both; }
+@keyframes dx-acercar { from { transform: scale(1.14); } to { transform: scale(1); } }
+.dx-marco-abrir { position: absolute; inset: 7% 9%; z-index: 2; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 12px; }
+.dx-marco-abrir:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 3px; }
+.dx-marco-puntos {
+  display: flex; justify-content: center; gap: 7px; width: max-content; margin: 14px auto 0; padding: 8px 12px;
+  border-radius: 20px; background: rgba(253,241,245,.82);
+}
+.dx-marco-puntos span { width: 6px; height: 6px; border-radius: 50%; background: rgba(194,91,117,.35); transition: background .3s, transform .3s; }
+.dx-marco-puntos span.is-activo { background: var(--dx-tinta); transform: scale(1.25); }
+.dx-marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dx-para { margin-top: 18px !important; font: 400 13px/1.5 var(--dx-sans); color: var(--dx-texto); }
+.dx-invitado-nombre { font: italic 600 26px/1.2 var(--dx-serif); color: var(--dx-tinta); overflow-wrap: anywhere; }
+
+/* ---------- 2. familia (como Nicole) ---------- */
+.dx-familia-icono { width: 150px; margin: 10px auto 14px; }
+.dx-familia-icono img, .dx-regalo-arte img { display: block; width: 100%; height: auto; transform-origin: center bottom; }
+.dx-nombres {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 18px !important;
+}
+.dx-nombres > div { padding: 2px 10px; }
+.dx-nombres > div + div { border-left: 1px solid rgba(196,154,94,.5); }
+.dx-rol { margin-bottom: 6px !important; font: 600 10px/1.4 var(--dx-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--dx-rosa); }
+.dx-nombre { font: 600 20px/1.2 var(--dx-serif); color: var(--dx-tinta); overflow-wrap: anywhere; }
+.dx-nombres-uno { grid-template-columns: 1fr; }
+
+/* ---------- 3. lugares (como Abril y Nicole) ---------- */
+.dx-lugar { padding-top: 24px; }
+.dx-lugar-arte { width: 124px; height: 124px; margin: 0 auto 12px; }
+.dx-lugar-arte img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: center bottom; filter: drop-shadow(0 6px 10px rgba(114,38,56,.18)); }
+.dx-lugar h3 { font: 600 27px/1.15 var(--dx-serif); color: var(--dx-tinta); }
+.dx-sitio { margin-top: 8px !important; font: 500 15px/1.4 var(--dx-sans); color: var(--dx-tinta); overflow-wrap: anywhere; }
+.dx-hora { margin-top: 8px !important; font: 600 13px/1.3 var(--dx-sans); letter-spacing: .12em; color: var(--dx-rosa); text-transform: uppercase; }
+.dx-dir { margin-top: 6px !important; font: 400 13px/1.5 var(--dx-sans); color: var(--dx-texto); }
+
+/* botón con el recurso rosa de flores (discreto, como Abril y Ricardo) */
+.dx-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 184px; height: 52px; margin-top: 18px; padding: 5px 16px 0 42px;   /* la barra del recurso está centrada al 55 %: el texto baja 5 px para quedar al centro */
+  background: url("assets/web/recursos/insignia-izq.webp?v=5") center / 100% 100% no-repeat;
+  border: 0; color: #fff; text-decoration: none; cursor: pointer;
+  font: 600 10.5px/1 var(--dx-sans); letter-spacing: .18em; text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(126,42,60,.35);
+  filter: drop-shadow(0 4px 8px rgba(128,44,64,.18));
+  transition: transform .25s ease, filter .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dx-btn:hover { transform: translateY(-1px); filter: drop-shadow(0 7px 12px rgba(128,44,64,.24)); }
+.dx-btn:active { transform: scale(.97); }
+.dx-btn:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 3px; border-radius: 30px; }
+.dx-btn svg { width: 11px; height: 11px; flex: none; }
+
+/* ---------- 4. programa (línea central como Nicole y Abril) ---------- */
+.dx-linea { position: relative; margin-top: 26px !important; padding: 0; list-style: none; }
+.dx-linea::before {
+  content: ""; position: absolute; top: 6px; bottom: 6px; left: 50%; width: 0;
+  border-left: 1px dashed rgba(194,91,117,.55);
+}
+.dx-paso { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; min-height: 74px; }
+.dx-paso + .dx-paso { margin-top: 10px; }
+.dx-paso-marca { grid-column: 2; grid-row: 1; justify-self: center; width: 34px; height: 34px; }
+.dx-paso-marca img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(128,44,64,.25)); }
+.dx-paso-txt { grid-row: 1; padding: 0 6px; }
+.dx-izq .dx-paso-txt { grid-column: 1; text-align: right; }
+.dx-der .dx-paso-txt { grid-column: 3; text-align: left; }
+.dx-paso-hora { display: block; font: 600 10.5px/1.3 var(--dx-sans); letter-spacing: .14em; color: var(--dx-rosa); text-transform: uppercase; }
+.dx-paso h3 { margin-top: 3px; font: 600 21px/1.1 var(--dx-serif); color: var(--dx-tinta); }
+.dx-paso p { margin-top: 3px !important; font: 400 12px/1.45 var(--dx-sans); color: var(--dx-texto); }
+
+/* ---------- 5. vestimenta ---------- */
+.dx-vestimenta-guia { display: block; width: 100%; max-width: 360px; margin: 0 auto; border-radius: 14px; box-shadow: 0 16px 30px rgba(98,32,48,.3); }
+.dx-placa-txt { max-width: 280px; font: 400 13px/1.5 var(--dx-sans); color: var(--dx-texto); white-space: normal; }
+.dx-vestimenta .dx-placa { border-radius: 22px; }
+
+/* números de altura completa en todo (Cormorant trae de estilo antiguo: el 11 parecía II) */
+#dx, #dx * { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.iv-countdown, .iv-countdown * { font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+
+/* ---------- sobre de entrada ---------- */
+/* el video del sobre viene en coral: se lleva al rosa del vestido */
+#iv-intro video, #iv-intro img { filter: hue-rotate(-22deg) saturate(.9); }
+.dx-intro-sello {
+  position: absolute; z-index: 31; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.dx-intro-sello::after {      /* latido suave alrededor del sello: invita a tocarlo */
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid rgba(255, 241, 245, .85); opacity: 0;
+  animation: dx-latido 2.4s ease-out infinite;
+}
+@keyframes dx-latido { 0% { transform: scale(.86); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+.dx-intro-sello:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.dx-intro-logo {
+  position: absolute; left: 50%; z-index: 31; width: min(86%, 340px); transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(255, 238, 243, .6));
+  transition: opacity .35s;
+}
+.dx-intro-guia {
+  position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 31;
+  display: flex; justify-content: center; pointer-events: none;
+}
+#iv-intro { cursor: default; }
+#iv-intro .dx-intro-guia .iv-intro-skip {
+  position: static; transform: none; pointer-events: auto;
+  min-height: 44px; padding: 0 22px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px;
+  background: rgba(158, 61, 84, .78); color: #fff; box-shadow: none;
+  font: 600 11px/1 var(--dx-sans); letter-spacing: .16em; text-transform: uppercase;
+}
+#iv-intro .dx-intro-guia .iv-intro-skip:hover { background: rgba(158, 61, 84, .9); }
+body.iv-intro-playing .dx-intro-sello, body.iv-intro-playing .dx-intro-guia, body.iv-intro-playing .dx-intro-logo,
+body.dx-intro-abriendo .dx-intro-sello, body.dx-intro-abriendo .dx-intro-guia, body.dx-intro-abriendo .dx-intro-logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
+body.dx-intro-abriendo .dx-intro-guia .iv-intro-skip { pointer-events: none; }
+
+/* ---------- portada: fotos alternas con zoom (sobre la foto de Weddit) ---------- */
+.dx-portada .dx-portada-foto {
+  position: absolute !important; left: 0 !important; top: 0 !important;
+  width: 100% !important; height: 100% !important; object-fit: cover !important;
+  opacity: 0; z-index: 0; transition: opacity 1.6s ease; transform-origin: 50% 40%;
+}
+.dx-portada .dx-portada-foto.is-activa { opacity: 1; z-index: 2; }
+.dx-portada .dx-portada-foto.is-previa { opacity: 1; z-index: 1; transition: none; }
+.dx-portada .dx-acerca { animation: dx-acerca 9s ease-out both; }
+.dx-portada .dx-aleja { animation: dx-aleja 9s ease-out both; }
+@keyframes dx-acerca { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes dx-aleja { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+/* ---------- 0. rasca y revela la fecha (sellos de cera) ---------- */
+.dx-rasca { padding-top: 30px; }
+.dx-rasca-fila { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.dx-rasca-item { display: flex; flex-direction: column; align-items: center; width: 92px; }
+.dx-rasca-sello { position: relative; width: 92px; height: 95px; }
+.dx-rasca-valor {
+  position: absolute; left: 50%; top: 50%; width: 80px; height: 80px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.86);
+  background: radial-gradient(circle at 50% 36%, #fffafb, #f6e0e6);
+  box-shadow: inset 0 0 0 1.5px var(--dx-oro), inset 0 0 0 5px rgba(255,255,255,.75), 0 4px 10px rgba(128,44,64,.14);
+  font: 700 34px/1 var(--dx-serif); color: var(--dx-tinta);
+  transition: transform .55s cubic-bezier(.2,.9,.3,1.3);
+}
+.dx-rasca-mes { font-size: 16px; letter-spacing: .01em; }
+.dx-rasca-anio { font-size: 25px; }
+.dx-rasca-item.is-revelado .dx-rasca-valor { transform: translate(-50%, -50%) scale(1); }
+.dx-rasca-capa {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  touch-action: none; cursor: grab; transition: opacity .4s ease;
+  filter: drop-shadow(0 4px 7px rgba(128,44,64,.25));
+}
+.dx-rasca-capa.is-raspando { cursor: grabbing; }
+.dx-rasca-capa.is-limpio { opacity: 0; pointer-events: none; }
+.dx-rasca-capa:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 2px; border-radius: 50%; }
+.dx-rasca-item small { margin-top: 6px; font: 600 10px/1 var(--dx-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--dx-rosa); }
+.dx-rasca-final {
+  max-height: 0; overflow: hidden; opacity: 0; margin-top: 0 !important;
+  font: italic 600 20px/1.3 var(--dx-serif); color: var(--dx-tinta);
+  transition: opacity .6s ease, max-height .6s ease, margin .6s ease;
+}
+.dx-rasca-final.is-visible { max-height: 90px; opacity: 1; margin-top: 16px !important; }
+.dx-rasca-final, .dx-h2, .dx-para { text-wrap: balance; }
+
+/* ---------- 6. mi galería: el marco de flores ---------- */
+.dx-galeria { padding-top: 40px; }
+.dx-placa-titulo { margin: 0 auto 20px; padding: 10px 30px 12px; }
+.dx-placa-titulo .dx-h2 { font-size: 32px; }
+#dx .dx-placa { margin-left: auto !important; margin-right: auto !important; text-align: center; }
+.dx-placa-ayuda { margin-top: 12px !important; padding: 9px 18px; font: 400 12px/1.4 var(--dx-sans); color: var(--dx-texto); }
+.dx-bienvenida .dx-placa { margin-top: 22px; }
+
+/* flechas del visor de fotos */
+.dx-flecha {
+  position: absolute; top: calc(50% - 22px); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(196,154,94,.55);
+  background: rgba(253,241,245,.9); color: var(--dx-tinta);
+  cursor: pointer; display: grid; place-items: center; padding: 0;
+  box-shadow: 0 4px 12px rgba(118,40,58,.18);
+}
+.dx-flecha svg, .dx-grande-cerrar svg { width: 18px; height: 18px; }
+/* ---------- 7. mesa de regalos ---------- */
+.dx-regalo-arte { width: 132px; margin: 0 auto 16px; }
+.dx-tiendas { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; }
+.dx-tiendas .dx-btn { margin-top: 10px; }
+.dx-nota-sobres { margin-top: 18px !important; font-style: italic; }
+
+/* ---------- 8. confirmación (estilo Abril y Ricardo) ---------- */
+.dx-switch-fila { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-top: 22px; }
+.dx-switch-label { font: 600 10px/1.25 var(--dx-sans); letter-spacing: .14em; color: rgba(128,44,64,.45); transition: color .3s; }
+.dx-label-no { text-align: right; }
+.dx-label-si { text-align: left; }
+.dx-switch-label.is-activo { color: var(--dx-tinta); }
+.dx-switch {
+  position: relative; width: 124px; height: 48px; padding: 0; border: 0; background: none; cursor: grab;
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+}
+.dx-switch:active { cursor: grabbing; }
+.dx-switch:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 4px; border-radius: 30px; }
+.dx-switch-barra { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.dx-switch-perilla {
+  position: absolute; top: 5px; left: 0; width: 38px; height: 38px; pointer-events: none;
+  transform: translateX(72px); transition: transform .35s cubic-bezier(.3,1.3,.5,1);
+  filter: drop-shadow(0 2px 4px rgba(116,40,56,.3));
+}
+.dx-switch.is-no .dx-switch-perilla { transform: translateX(14px); }
+.dx-switch.is-no .dx-switch-barra { filter: saturate(.55) brightness(1.05); }
+.dx-switch-ayuda { margin-top: 10px !important; font: 400 11px/1.4 var(--dx-sans); color: var(--dx-texto); opacity: .85; }
+.dx-switch-msg { margin-top: 6px !important; font: italic 600 22px/1.25 var(--dx-serif); color: var(--dx-tinta); }
+.dx-switch-msg.is-cambio { animation: dx-msg .45s ease; }
+@keyframes dx-msg { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.dx-form { margin-top: 18px; text-align: left; }
+.dx-form label { display: block; margin: 14px 0 6px; font: 600 10px/1.3 var(--dx-sans); letter-spacing: .16em; color: var(--dx-tinta); }
+.dx-form label small { font-weight: 400; letter-spacing: .04em; text-transform: none; font-size: 11px; color: var(--dx-texto); }
+.dx-form input, .dx-form select, .dx-form textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid rgba(196,154,94,.5); border-radius: 10px;
+  background: rgba(255,255,255,.9); color: var(--dx-tinta); font: 400 16px/1.3 var(--dx-sans);
+  appearance: none; -webkit-appearance: none;
+}
+.dx-form select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--dx-rosa) 50%), linear-gradient(135deg, var(--dx-rosa) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.dx-form textarea { resize: vertical; min-height: 84px; }
+.dx-form input:focus, .dx-form select:focus, .dx-form textarea:focus { outline: 2px solid rgba(194,91,117,.45); outline-offset: 1px; }
+.dx-contador { display: block; margin-top: 4px; text-align: right; font: 400 11px/1 var(--dx-sans); color: var(--dx-texto); }
+.dx-campo-personas[hidden] { display: none; }
+.dx-enviar { display: flex; justify-content: center; }
+.dx-enviar .dx-btn { width: 210px; height: 56px; margin-top: 14px; }
+.dx-privacidad { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px !important; font: 400 11px/1.4 var(--dx-sans); color: var(--dx-texto); }
+.dx-privacidad img { width: 18px; height: 18px; }
+
+/* ---------- 9. fotos de la fiesta: cámara rosa ---------- */
+.dx-camara { width: 190px; margin: 0 auto 16px; }
+.dx-camara img { display: block; width: 100%; height: auto; transform-origin: center bottom; filter: drop-shadow(0 8px 14px rgba(114,38,56,.22)); }
+.dx-aviso { min-height: 1.4em; margin-top: 8px !important; font: italic 600 17px/1.4 var(--dx-serif); color: var(--dx-tinta); }
+
+/* ---------- 10. cierre ---------- */
+.dx-cierre-logo { display: block; width: 220px; margin: 4px auto 16px; }
+.dx-cierre-frase { font: italic 600 25px/1.25 var(--dx-serif); color: var(--dx-tinta); }
+.dx-sello {
+  display: block; width: 66px; height: 66px; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 5px 10px rgba(128,44,64,.25)); transition: transform .3s ease;
+}
+.dx-sello img { width: 100%; height: 100%; object-fit: contain; }
+.dx-sello:hover { transform: translateY(-2px) rotate(-4deg); }
+.dx-sello:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 4px; border-radius: 50%; }
+/* ---------- crédito del fotógrafo ---------- */
+.dx-fotografo { padding-bottom: 70px; }
+.dx-fotografo-logo { display: block; width: 210px; margin: 18px auto 0; filter: drop-shadow(0 4px 8px rgba(80,30,50,.22)); }
+.dx-telefono { margin-top: 12px !important; font: 600 15px/1 var(--dx-sans); letter-spacing: .04em; }
+.dx-telefono a { color: var(--dx-tinta); text-decoration: none; display: inline-block; padding: 16px 10px; }
+.dx-desplegar {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 6px 4px; border: 0; background: none; cursor: pointer;
+  color: var(--dx-tinta); -webkit-tap-highlight-color: transparent;
+}
+.dx-desplegar-t { font: 600 28px/1.1 var(--dx-serif); text-wrap: balance; }
+.dx-desplegar-pista {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 999px; color: #fff;
+  background: linear-gradient(145deg, #d8728e, #b0415f); box-shadow: 0 5px 14px rgba(116,40,56,.28), inset 0 0 0 1.5px rgba(255,255,255,.35);
+  font: 600 12px/1 var(--dx-sans); letter-spacing: .16em; text-transform: uppercase;
+}
+.dx-desplegar-pista svg { width: 16px; height: 16px; transition: transform .35s ease; }
+.dx-desplegar[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dx-desplegar:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 4px; border-radius: 16px; }
+.dx-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s ease, opacity .45s ease; }
+.dx-panel.is-abierto { grid-template-rows: 1fr; opacity: 1; }
+.dx-panel-in { overflow: hidden; min-height: 0; }
+.dx-panel:not(.is-abierto) a { visibility: hidden; }
+.dx-cotiza { display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
+.dx-cotiza h3 { font: 600 24px/1.1 var(--dx-serif); color: var(--dx-tinta); }
+.dx-cotiza .dx-btn { margin-top: 8px; }
+.dx-cotiza .dx-para { margin-top: 8px !important; }
+.dx-cotiza .dx-telefono { margin-top: 4px !important; }
+.dx-sello-txt { margin-top: 6px !important; font: 600 10px/1.3 var(--dx-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--dx-rosa); }
+
+/* ---------- fotos fijas entre secciones (efecto «fondo fijo» de Romina) ----------
+   Igual que Romina: la ventana recorta (clip-path) y la foto es position: fixed.
+   La mueve el propio navegador al desplazar, sin JavaScript, así que no tiembla. */
+.dx-ventana {
+  position: relative; height: 74vh; min-height: 380px; max-height: 700px;
+  -webkit-clip-path: inset(0); clip-path: inset(0);
+  background: #ebcfd7;
+}
+.dx-ventana img {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(100vw, 450px); height: 100vh; object-fit: cover; object-position: center 30%;
+  pointer-events: none;
+  animation: dx-respira 18s ease-in-out infinite alternate; will-change: scale;
+}
+/* zoom lento y leve (usa «scale», que no choca con el translateX de centrado) */
+@keyframes dx-respira { from { scale: 1; } to { scale: 1.09; } }
+
+/* ---------- ilustraciones que crecen al entrar (ligado al desplazamiento, sin JavaScript) ---------- */
+@supports (animation-timeline: view()) {
+  [data-zoom] > * {
+    animation: dx-crecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+  @keyframes dx-crecer { from { transform: scale(.84); } to { transform: scale(1); } }
+}
+
+/* ---------- aparición al desplazar (en ambos sentidos) ---------- */
+.dx-rev { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.dx-rev-zoom { opacity: 0; transform: scale(.82); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.dx-rev-fade { opacity: 0; transition: opacity 1s ease; }
+.dx-rev.is-in, .dx-rev-zoom.is-in, .dx-rev-fade.is-in { opacity: 1; transform: none; }
+
+/* ---------- música ---------- */
+.dx-musica {
+  position: fixed; z-index: 50; bottom: max(18px, env(safe-area-inset-bottom));
+  right: calc(50% - min(50vw, 215px) + 14px);
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(145deg, #d8728e, #b0415f);
+  box-shadow: 0 6px 16px rgba(116,40,56,.35), inset 0 0 0 1.5px rgba(255,255,255,.35);
+  opacity: 0; pointer-events: none; transition: opacity .4s, transform .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.dx-musica:active { transform: scale(.94); }
+.dx-musica:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body.iv-opened .dx-musica { opacity: 1; pointer-events: auto; }
+.dx-musica-play { width: 22px; height: 22px; margin-left: 2px; }
+.dx-musica-barras { display: none; align-items: flex-end; gap: 3px; height: 20px; }
+.dx-musica-barras i { width: 3.5px; height: 100%; border-radius: 2px; background: #fff; transform-origin: bottom; transform: scaleY(.3); }
+.dx-musica.is-sonando .dx-musica-play { display: none; }
+.dx-musica.is-sonando .dx-musica-barras { display: flex; }
+.dx-musica.is-sonando .dx-musica-barras i { animation: dx-eq 1s ease-in-out infinite; }
+.dx-musica.is-sonando .dx-musica-barras i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.dx-musica.is-sonando .dx-musica-barras i:nth-child(3) { animation-duration: 1.2s; animation-delay: -.6s; }
+.dx-musica.is-sonando .dx-musica-barras i:nth-child(4) { animation-duration: .9s; animation-delay: -.1s; }
+@keyframes dx-eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+/* ---------- foto en grande ---------- */
+body.dx-sin-scroll { overflow: hidden; }
+.dx-grande {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  background: rgba(64, 20, 38, .92); opacity: 0; transition: opacity .25s;
+}
+.dx-grande.is-visible { opacity: 1; }
+.dx-grande > img { max-width: min(92vw, 720px); max-height: 82vh; border: 5px solid #fff; border-radius: 10px; object-fit: contain; }
+.dx-grande .dx-flecha { top: calc(50% - 22px); }
+.dx-grande .dx-prev { left: max(10px, calc(50% - 400px)); }
+.dx-grande .dx-next { right: max(10px, calc(50% - 400px)); }
+.dx-grande-cerrar {
+  position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(253,241,245,.92); color: var(--dx-tinta);
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+}
+.dx-grande-num { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: #fff; font: 500 12px/1 var(--dx-sans); letter-spacing: .16em; }
+
+/* ---------- celulares chicos ---------- */
+@media (max-width: 360px) {
+  .dx-marco-foto { width: 100%; }
+  .dx-sec { padding-left: 12px; padding-right: 12px; }
+  .dx-tarjeta { padding-left: 18px; padding-right: 18px; }
+  .dx-h2 { font-size: 33px; }
+  .dx-nombre { font-size: 18px; }
+  .dx-paso { grid-template-columns: 1fr 38px 1fr; }
+  .dx-switch { width: 112px; height: 44px; }
+  .dx-switch-perilla { width: 34px; height: 34px; top: 5px; transform: translateX(65px); }
+  .dx-switch.is-no .dx-switch-perilla { transform: translateX(13px); }
+}
+
+/* ---------- menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dx-rev, .dx-rev-zoom, .dx-rev-fade { opacity: 1; transform: none; transition: none; }
+  .dx-slide button { transition: none; }
+  [data-zoom] > * { animation: none !important; }
+  .dx-portada .dx-acerca, .dx-portada .dx-aleja { animation: none !important; }
+  .dx-intro-sello::after { animation: none; }
+  .dx-ventana img { animation: none; }
+  .dx-marco-slide.is-activa { animation: none; }
+  .dx-musica.is-sonando .dx-musica-barras i { animation: none; transform: scaleY(.7); }
+  .dx-panel { transition: none; }
+}
