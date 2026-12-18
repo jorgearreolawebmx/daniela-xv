@@ -506,5 +506,4 @@ body.dx-sin-scroll { overflow: hidden; }
   .dx-musica.is-sonando .dx-musica-barras i { animation: none; transform: scaleY(.7); }
   .dx-panel { transition: none; }
 }
-#dx-cotizar-wa { width: 262px; max-width: 100%; padding: 5px 16px 0 86px; }
-#dx-cotizar-wa span { letter-spacing: .06em; white-space: nowrap; }
+.dx-envia { margin: 6px 0 -6px !important; font: italic 600 18px/1.2 var(--dx-serif); color: var(--dx-tinta); text-align: center; }
