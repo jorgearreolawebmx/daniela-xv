@@ -390,18 +390,15 @@ body.dx-intro-abriendo .dx-intro-guia .iv-intro-skip { pointer-events: none; }
 .dx-panel-in { overflow: hidden; min-height: 0; }
 .dx-panel:not(.is-abierto) a { visibility: hidden; }
 .dx-cotiza { display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
-.dx-opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.dx-opciones { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px 0 10px; }
 .dx-opcion {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; border-radius: 999px;
-  border: 1.5px solid rgba(158,61,84,.55); background: rgba(253,241,245,.7); color: var(--dx-tinta);
-  font: 600 12px/1 var(--dx-sans); letter-spacing: .08em; text-transform: uppercase; -webkit-tap-highlight-color: transparent;
-  transition: background .2s, color .2s;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; cursor: pointer;
+  border: 0; background: none; color: var(--dx-tinta); font: 600 17px/1.2 var(--dx-serif); -webkit-tap-highlight-color: transparent;
 }
-.dx-opcion i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-block; position: relative; }
-.dx-opcion.is-on { background: linear-gradient(145deg, #d8728e, #b0415f); color: #fff; border-color: transparent; }
-.dx-opcion.is-on i::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.dx-opcion:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 3px; }
-.dx-opciones-nota { margin: 8px 0 4px !important; font: 600 12px/1.2 var(--dx-sans); color: var(--dx-rosa); }
+.dx-opcion i { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--dx-rosa); background: rgba(253,241,245,.8); position: relative; transition: background .2s; }
+.dx-opcion.is-on i { background: #b0415f; border-color: #b0415f; }
+.dx-opcion.is-on i::after { content: ""; position: absolute; left: 7px; top: 2px; width: 6px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.dx-opcion:focus-visible { outline: 2px solid var(--dx-tinta); outline-offset: 2px; border-radius: 8px; }
 .dx-cotiza h3 { font: 600 24px/1.1 var(--dx-serif); color: var(--dx-tinta); }
 .dx-cotiza .dx-btn { margin-top: 8px; }
 .dx-cotiza .dx-para { margin-top: 8px !important; }
